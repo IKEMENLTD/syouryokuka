@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自己診断チェック｜省力化投資補助金</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- グローバルナビゲーション -->
+    <nav class="global-nav">
+        <div class="global-nav-inner">
+            <a href="index.html" class="global-nav-logo"><i class="fas fa-robot"></i> 省力化補助金ガイド</a>
+            <ul class="global-nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> トップ</a></li>
+                <li><a href="flow.html"><i class="fas fa-list-ol"></i> 申請の流れ</a></li>
+                <li><a href="documents.html"><i class="fas fa-file-alt"></i> 必要書類</a></li>
+                <li><a href="gbizid.html"><i class="fas fa-id-card"></i> GビズID</a></li>
+                <li><a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                <li><a href="glossary.html"><i class="fas fa-book"></i> 用語集</a></li>
+                <li><a href="selfcheck.html" class="active"><i class="fas fa-check-square"></i> 自己診断</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>自己診断チェック</h1>
+        <p>うちの会社は申請できる？準備は整っている？</p>
+    </div>
+
+    <div class="main-content">
+
+        <div class="intro-box">
+            <strong>使い方</strong><br>
+            以下のチェック項目に答えて、申請の準備状況を確認しましょう。すべてチェックが付けば、申請準備が整っている状態です。チェックが付かない項目があれば、そこが課題です。
+        </div>
+
+        <!-- 進捗表示 -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">0 / 20 項目チェック済み</div>
+
+        <!-- ===== STEP 1: 対象者要件 ===== -->
+        <div class="check-section">
+            <div class="check-section-title">
+                <span class="num">1</span>対象者の要件（必須）
+            </div>
+
+            <div class="check-item critical">
+                <input type="checkbox" id="c1" onchange="updateProgress()">
+                <label for="c1">
+                    中小企業者・小規模事業者・NPO法人・社会福祉法人のいずれかに該当する
+                    <div class="check-desc">大企業、大企業の子会社（みなし大企業）は対象外</div>
+                </label>
+            </div>
+
+            <div class="check-item critical">
+                <input type="checkbox" id="c2" onchange="updateProgress()">
+                <label for="c2">
+                    第1〜3回公募で採択されていない、かつ第4回に申請中でもない
+                    <div class="check-desc">過去に採択された事業者は再申請不可</div>
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c3" onchange="updateProgress()">
+                <label for="c3">
+                    日本国内に本社があり、日本国内で事業を行っている
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c4" onchange="updateProgress()">
+                <label for="c4">
+                    税金を滞納していない（納税証明書を取得できる）
+                </label>
+            </div>
+        </div>
+
+        <!-- ===== STEP 2: 設備投資の要件 ===== -->
+        <div class="check-section">
+            <div class="check-section-title">
+                <span class="num">2</span>設備投資の要件
+            </div>
+
+            <div class="check-item critical">
+                <input type="checkbox" id="c5" onchange="updateProgress()">
+                <label for="c5">
+                    50万円（税抜）以上の設備投資を1件以上含む計画がある
+                    <div class="check-desc">必須要件。これを満たさないと申請不可</div>
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c6" onchange="updateProgress()">
+                <label for="c6">
+                    導入予定の設備はIoT・ロボット・AI等を活用した省力化設備である
+                    <div class="check-desc">普通のPC、市販ソフト、汎用機器は対象外</div>
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c7" onchange="updateProgress()">
+                <label for="c7">
+                    設備は新品である（中古・リース・レンタルは対象外）
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c8" onchange="updateProgress()">
+                <label for="c8">
+                    設備代を一旦全額立て替える資金がある（補助金は後払い）
+                </label>
+            </div>
+        </div>
+
+        <!-- ===== STEP 3: 基本要件の達成見込み ===== -->
+        <div class="check-section">
+            <div class="check-section-title">
+                <span class="num">3</span>基本要件の達成見込み（国との約束）
+            </div>
+
+            <div class="check-item critical">
+                <input type="checkbox" id="c9" onchange="updateProgress()">
+                <label for="c9">
+                    労働生産性を年平均+4.0%以上伸ばせる見込みがある
+                    <div class="check-desc">付加価値額÷従業員数で計算</div>
+                </label>
+            </div>
+
+            <div class="check-item critical">
+                <input type="checkbox" id="c10" onchange="updateProgress()">
+                <label for="c10">
+                    1人あたり給与支給総額を年平均+3.5%以上上げる意思と見込みがある
+                    <div class="check-desc">未達は返還リスクあり。現実的な計画が必要</div>
+                </label>
+            </div>
+
+            <div class="check-item critical">
+                <input type="checkbox" id="c11" onchange="updateProgress()">
+                <label for="c11">
+                    事業場内最低賃金を地域の最低賃金+30円以上にできる
+                    <div class="check-desc">未達は返還リスクあり</div>
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c12" onchange="updateProgress()">
+                <label for="c12">
+                    従業員または従業員代表者に目標値を表明できる
+                </label>
+            </div>
+        </div>
+
+        <!-- ===== STEP 4: 申請準備 ===== -->
+        <div class="check-section">
+            <div class="check-section-title">
+                <span class="num">4</span>申請の準備状況
+            </div>
+
+            <div class="check-item critical">
+                <input type="checkbox" id="c13" onchange="updateProgress()">
+                <label for="c13">
+                    GビズIDプライムを取得済み、または申請中である
+                    <div class="check-desc">これがないと申請画面に入れない</div>
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c14" onchange="updateProgress()">
+                <label for="c14">
+                    登記簿謄本（3か月以内）を取得済み、または取得できる
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c15" onchange="updateProgress()">
+                <label for="c15">
+                    納税証明書（直近3期分）を取得済み、または取得できる
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c16" onchange="updateProgress()">
+                <label for="c16">
+                    決算書（直近2期分）が揃っている
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c17" onchange="updateProgress()">
+                <label for="c17">
+                    設備業者から見積書・カタログを取得済み、または取得できる
+                </label>
+            </div>
+        </div>
+
+        <!-- ===== STEP 5: 事業完了後の体制 ===== -->
+        <div class="check-section">
+            <div class="check-section-title">
+                <span class="num">5</span>事業完了後の体制
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c18" onchange="updateProgress()">
+                <label for="c18">
+                    5年間、毎年の効果報告を行う体制を作れる
+                    <div class="check-desc">報告を怠ると返還リスクあり</div>
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c19" onchange="updateProgress()">
+                <label for="c19">
+                    証拠書類（契約書、納品書、請求書等）を5年間保存できる
+                </label>
+            </div>
+
+            <div class="check-item">
+                <input type="checkbox" id="c20" onchange="updateProgress()">
+                <label for="c20">
+                    補助金額500万円超の場合、設備に保険をかけることを理解している
+                    <div class="check-desc">保険料は自己負担</div>
+                </label>
+            </div>
+        </div>
+
+        <!-- ===== 結果表示エリア ===== -->
+        <div class="result-area">
+            <div class="btn-area">
+                <button class="btn" onclick="showResult()">診断結果を見る</button>
+                <button class="btn btn-secondary" onclick="resetCheck()">リセット</button>
+            </div>
+
+            <div class="score-display" id="scoreDisplay" style="display: none;">
+                <div><span class="score-number" id="scoreNumber">0</span><span class="score-total"> / 20</span></div>
+                <div style="margin-top: 10px; color: #718096;">チェック項目クリア</div>
+            </div>
+
+            <div class="result-box excellent" id="resultExcellent">
+                <div class="result-title">申請準備が整っています！</div>
+                <p>すべての項目をクリアしています。申請に進む準備ができています。</p>
+                <ul class="result-list">
+                    <li>事業計画書の作成を開始しましょう</li>
+                    <li>申請締切（2月下旬予定）に余裕を持って提出しましょう</li>
+                    <li>不明点は公式FAQや商工会議所に相談しましょう</li>
+                </ul>
+                <a href="flow.html" class="btn" style="margin-top: 15px;">申請の流れを確認 →</a>
+            </div>
+
+            <div class="result-box good" id="resultGood">
+                <div class="result-title">あと少しで準備完了です</div>
+                <p>いくつかの項目が未クリアです。以下を確認してください。</p>
+                <ul class="result-list" id="goodList">
+                </ul>
+                <p>クリアできれば申請可能です。早めに対応を進めましょう。</p>
+            </div>
+
+            <div class="result-box warning" id="resultWarning">
+                <div class="result-title">申請前に確認が必要です</div>
+                <p>重要な項目（赤字の項目）が未クリアです。このままでは申請が難しい可能性があります。</p>
+                <ul class="result-list" id="warningList">
+                </ul>
+                <p>まずはこれらの課題を解決してから、申請を検討してください。</p>
+            </div>
+        </div>
+
+        <!-- ===== 補足 ===== -->
+        <div class="note">
+            <div class="note-title">この診断について</div>
+            この診断は簡易的なチェックです。実際の申請可否は公募要領で確認してください。不明点がある場合は、公式の相談窓口や商工会議所、認定支援機関に相談することをおすすめします。
+        </div>
+
+        <!-- ===== 出典 ===== -->
+        <section class="sources">
+            <strong>参考リンク</strong><br>
+            <a href="https://shoryokuka.smrj.go.jp/ippan/" target="_blank">公式サイト</a> /
+            <a href="https://shoryokuka.smrj.go.jp/ippan/about/" target="_blank">制度概要</a> /
+            <a href="https://shoryokuka.smrj.go.jp/ippan/faq/" target="_blank">FAQ</a> /
+            <a href="https://gbiz-id.go.jp/" target="_blank">GビズID公式</a>
+        </section>
+
+        <footer>
+            本資料は2026年1月時点の情報に基づく。最新情報は公式サイトで確認のこと。
+        </footer>
+
+    </div><!-- /.main-content -->
+
+    <script>
+        const totalItems = 20;
+        const criticalItems = ['c1', 'c2', 'c5', 'c9', 'c10', 'c11', 'c13'];
+
+        const itemLabels = {
+            'c1': '対象者要件（中小企業等）の確認',
+            'c2': '過去の採択状況の確認',
+            'c3': '国内事業の確認',
+            'c4': '納税状況の確認',
+            'c5': '50万円以上の設備投資計画',
+            'c6': '省力化設備の要件確認',
+            'c7': '新品設備の確認',
+            'c8': '立替資金の確保',
+            'c9': '労働生産性+4%の達成見込み',
+            'c10': '給与+3.5%の達成見込み',
+            'c11': '最低賃金+30円の達成見込み',
+            'c12': '従業員への目標表明',
+            'c13': 'GビズIDプライムの取得',
+            'c14': '登記簿謄本の準備',
+            'c15': '納税証明書の準備',
+            'c16': '決算書の準備',
+            'c17': '見積書・カタログの準備',
+            'c18': '5年間の報告体制',
+            'c19': '書類保存体制',
+            'c20': '保険加入の理解'
+        };
+
+        function updateProgress() {
+            let checked = 0;
+            for (let i = 1; i <= totalItems; i++) {
+                if (document.getElementById('c' + i).checked) {
+                    checked++;
+                }
+            }
+            const percent = (checked / totalItems) * 100;
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('progressText').textContent = checked + ' / ' + totalItems + ' 項目チェック済み';
+        }
+
+        function showResult() {
+            let checked = 0;
+            let uncheckedCritical = [];
+            let uncheckedNormal = [];
+
+            for (let i = 1; i <= totalItems; i++) {
+                const id = 'c' + i;
+                if (document.getElementById(id).checked) {
+                    checked++;
+                } else {
+                    if (criticalItems.includes(id)) {
+                        uncheckedCritical.push(itemLabels[id]);
+                    } else {
+                        uncheckedNormal.push(itemLabels[id]);
+                    }
+                }
+            }
+
+            // スコア表示
+            document.getElementById('scoreDisplay').style.display = 'block';
+            document.getElementById('scoreNumber').textContent = checked;
+
+            // 結果非表示
+            document.getElementById('resultExcellent').classList.remove('show');
+            document.getElementById('resultGood').classList.remove('show');
+            document.getElementById('resultWarning').classList.remove('show');
+
+            if (checked === totalItems) {
+                document.getElementById('resultExcellent').classList.add('show');
+            } else if (uncheckedCritical.length > 0) {
+                const list = document.getElementById('warningList');
+                list.innerHTML = '';
+                uncheckedCritical.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    li.style.color = '#c53030';
+                    li.style.fontWeight = 'bold';
+                    list.appendChild(li);
+                });
+                uncheckedNormal.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    list.appendChild(li);
+                });
+                document.getElementById('resultWarning').classList.add('show');
+            } else {
+                const list = document.getElementById('goodList');
+                list.innerHTML = '';
+                uncheckedNormal.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    list.appendChild(li);
+                });
+                document.getElementById('resultGood').classList.add('show');
+            }
+
+            // 結果エリアにスクロール
+            document.querySelector('.result-area').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetCheck() {
+            for (let i = 1; i <= totalItems; i++) {
+                document.getElementById('c' + i).checked = false;
+            }
+            updateProgress();
+            document.getElementById('scoreDisplay').style.display = 'none';
+            document.getElementById('resultExcellent').classList.remove('show');
+            document.getElementById('resultGood').classList.remove('show');
+            document.getElementById('resultWarning').classList.remove('show');
+        }
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>
